@@ -6,7 +6,7 @@ Entry point for coding agents and new teammates. Keep it short; detail lives in 
 
 **Lunar Landing Site Navigation**, a team entry for the 2026 NASA Space Apps Challenge "Lunar Landing Site Navigator". The product compares lunar landing sites and dates by showing where the Sun and Earth sit relative to the local terrain horizon, so readers can judge power potential (sunlight) and direct-to-Earth communication windows.
 
-The repo currently contains documentation only. Check [docs/STATUS.md](docs/STATUS.md) for what actually exists before planning work.
+The repo currently contains documentation and proposed data contracts, but no application code. Check [docs/STATUS.md](docs/STATUS.md) for what actually exists before planning work.
 
 ## Read in this order
 
@@ -14,6 +14,7 @@ The repo currently contains documentation only. Check [docs/STATUS.md](docs/STAT
 2. [docs/challenge/statement.md](docs/challenge/statement.md): official requirements with IDs (R, O, C, B).
 3. [docs/challenge/rules-and-timeline.md](docs/challenge/rules-and-timeline.md): dates, eligibility, disclosure and the claims policy.
 4. [PRODUCT.md](PRODUCT.md): audiences, purpose and design principles.
+5. [docs/architecture/contracts.md](docs/architecture/contracts.md): request and result contracts, conventions and missing-state rules.
 
 ## How work is done
 

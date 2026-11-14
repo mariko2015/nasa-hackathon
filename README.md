@@ -11,7 +11,7 @@ Results will be reported as geometric opportunities under stated assumptions, no
 
 ## Current state
 
-This repository currently holds documentation only: the challenge statement and its source PDF, the rules and claims policy, product intent, and working conventions. There is no application code, data pipeline, contract, dataset or test yet. See [docs/STATUS.md](docs/STATUS.md) for the checked state and what comes next.
+This repository currently holds documentation and the proposed v1 analysis contracts: the challenge statement and its source PDF, the rules and claims policy, product intent, working conventions, and JSON Schemas for an analysis request and result with synthetic fixtures ([contracts](docs/architecture/contracts.md)). There is no application code, data pipeline, dataset or automated test yet. See [docs/STATUS.md](docs/STATUS.md) for the checked state and what comes next.
 
 ## Start here
 

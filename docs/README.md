@@ -8,12 +8,16 @@ Project context for teammates and agents. Each file has one job; link to it rath
 | **challenge/** | | |
 | [challenge/statement.md](challenge/statement.md) | Official requirements, condensed, with IDs (R, O, C, B) | Only if NASA changes the statement |
 | [challenge/rules-and-timeline.md](challenge/rules-and-timeline.md) | Dates, submission requirements, eligibility and disclosure, claims policy | When rules or dates are confirmed or change |
+| **architecture/** | | |
+| [architecture/contracts.md](architecture/contracts.md) | What the analysis request and result contracts mean: conventions, missing state, provenance, known limits | With every schema change |
 | **sources/** | | |
 | [sources/challenge-statement-2026.pdf](sources/challenge-statement-2026.pdf) | Official challenge statement PDF (6 pages), unmodified | Never edit; add new versions alongside |
 
 Root documents: [README.md](../README.md) (overview), [AGENTS.md](../AGENTS.md) (working rules), [CLAUDE.md](../CLAUDE.md) (Claude-specific notes), [PRODUCT.md](../PRODUCT.md) (product intent).
 
-Documents for science methods, data sources, sites, architecture, contracts and design decisions are added here when the component they describe exists in this repository.
+Machine-readable contracts live in [contracts/](../contracts/) and their synthetic fixtures in [examples/](../examples/).
+
+Documents for science methods, data sources, sites, the wider architecture and design decisions are added here when the component they describe exists in this repository.
 
 ## Conventions for writing docs
 
