@@ -55,6 +55,14 @@ All fields below are required. Unknown properties are rejected everywhere except
 | `provenance` | `algorithm_version` and `datasets[]` of `{filename, version_or_sha256, source_url}` |
 | `warnings[]` | Plain-language limits of this result |
 
+## Definitions
+
+Sample, summary and event fields take their meaning from [science/metrics.md](../science/metrics.md). That file is the source of truth for labels; change a definition there before changing a schema. Exceptions and differences in the current result fields:
+
+- `time_utc`, `sun_azimuth_deg` and `earth_azimuth_deg` follow the time and azimuth rows of its conventions table and have no row of their own.
+- `relay_path_visible` (per sample) has no definition yet. It must stay `null` until one is written.
+- metrics.md also defines quantities the v1 schema does not carry yet (`sun_clearance_deg`, `earth_clearance_deg`, `power_potential`, `sunrise`, `earthrise`, minimum and maximum Sun elevation); they match the open gaps listed below.
+
 ## Missing state
 
 - **`null` means not computed. It never means zero.** Every sample and summary quantity accepts `null`; consumers must show it as "not computed", not as 0 or false.

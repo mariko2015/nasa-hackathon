@@ -15,6 +15,7 @@ The repo currently contains documentation and proposed data contracts, but no ap
 3. [docs/challenge/rules-and-timeline.md](docs/challenge/rules-and-timeline.md): dates, eligibility, disclosure and the claims policy.
 4. [PRODUCT.md](PRODUCT.md): audiences, purpose and design principles.
 5. [docs/architecture/contracts.md](docs/architecture/contracts.md): request and result contracts, conventions and missing-state rules.
+6. [docs/science/metrics.md](docs/science/metrics.md): exact metric, event and visibility-rule definitions. Read it before any science work; don't improvise definitions.
 
 ## How work is done
 
