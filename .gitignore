@@ -1,0 +1,19 @@
+.gocache/
+backend/backend.exe
+__pycache__/
+*.py[cod]
+.env
+
+# Raw lunar data (fetched by script, never committed)
+data/raw/
+*.bsp
+*.bpc
+*.TIF
+*.tif
+
+# Scientific deployment runtime assets and caches
+services/missionScience/data/
+services/relayAdapter/data/raw/
+services/relayAdapter/data/cache/
+services/*/.venv/
+services/*/.pytest_cache/
