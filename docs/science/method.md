@@ -2,7 +2,7 @@
 
 Status: **proposed specification**. This is the baseline method for computing the results defined in [metrics.md](metrics.md) and carried by the [analysis contracts](../architecture/contracts.md). Change it here first, then in code.
 
-**Not implemented yet.** No code in this repository runs this method. None of the terrain products or SPICE kernels named below has been downloaded or checksum-verified here. File facts quoted from data provider pages carry the date they were read and must be re-checked against each file's own label when the file is acquired. Until a step has code, tests and recorded results, treat it as a requirement, not as a capability.
+**Not implemented yet.** No code in this repository runs this method. The pinned inputs it relies on (the 80 m and 240 m LOLA grids and the SPICE kernels) can be fetched and checksum-verified outside Git, and their labels have been read; see [data/sources.md](../data/sources.md). The 20 m, 30 m and 60 m grids, the height-error layers and the PGDA validation maps are not acquired. Facts quoted from provider pages carry the date they were read. Until a step has code, tests and recorded results, treat it as a requirement, not as a capability.
 
 ## Pipeline overview
 
@@ -28,7 +28,7 @@ The Moon has no atmosphere, so no refraction correction is applied anywhere: the
 ## 1. Terrain horizon
 
 - **Source:** NASA Goddard PGDA, LOLA south-pole products, [PGDA product 90](https://pgda.gsfc.nasa.gov/products/90). Citation: Barker et al. 2023, "A New View of the Lunar South Pole from LOLA", *Planet. Sci. J.* 4, 183, [doi:10.3847/PSJ/acf3e1](https://doi.org/10.3847/PSJ/acf3e1).
-- **Frame and heights:** the product 90 page (read 2026-11-02) describes the grids as south polar stereographic X/Y metres in the **MOON_ME frame of the JPL DE421 ephemeris**. The page does not state the reference sphere radius; the method assumes heights relative to a 1737.4 km sphere. **Confirm both against each file's label** before use.
+- **Frame and heights:** the product 90 page (read 2026-11-02) describes the grids as south polar stereographic X/Y metres in the **MOON_ME frame of the JPL DE421 ephemeris**. The labels of the two pinned grids (read 2026-11-14) state a polar stereographic projection on a **1737.4 km sphere**, with heights in metres relative to it, but do not name a body-fixed frame; the frame rests on the product page. Check the label of every further grid before use.
 - **Observer:** surface height from the DEM at the site, plus the observer height `h` (default 2 m, exposed as an assumption).
 - **Rays:** for each azimuth (default **1440**, i.e. 0.25°), march outward along the surface. At distance `d`, the terrain point's elevation angle is
 
@@ -41,9 +41,9 @@ The Moon has no atmosphere, so no refraction correction is applied anywhere: the
 
 ## 2. Ephemeris (SPICE)
 
-Kernels, from the NASA JPL NAIF [generic kernels](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/) archive: `naif0012.tls` (leap seconds), `de440s.bsp` (Sun, Earth and Moon positions), `moon_pa_de440_200625.bpc` (lunar orientation), `moon_de440_250416.tf` (lunar frames), `pck00011.tpc` (radii and constants).
+Kernels (pinned and verified; see [data/sources.md](../data/sources.md#geometry-nasa-jpl-naif-spice)), from the NASA JPL NAIF [generic kernels](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/) archive: `naif0012.tls` (leap seconds), `de440s.bsp` (Sun, Earth and Moon positions), `moon_pa_de440_200625.bpc` (lunar orientation), `moon_de440_250416.tf` (lunar frames), `pck00011.tpc` (radii and constants).
 
-- Express the site in the **ME** frame defined by the frames kernel. Use `MOON_ME_DE440_ME421`: it is DE440's ME frame aligned to DE421's, which matches the frame stated for product 90. Check the kernel text for the exact name. Don't mix PA and ME: they differ by a sub-km surface offset.
+- Express the site in the **ME** frame defined by the frames kernel. Use `MOON_ME_DE440_ME421`: it is DE440's ME frame aligned to DE421's, which matches the frame stated for product 90. The pinned frames kernel defines it as frame ID 31009, with `MOON_ME` as a fixed alias. Don't mix PA and ME: they differ by a sub-km surface offset.
 - Compute **topocentric** apparent vectors from the surface point to the Sun and to Earth's center. Use `spkcpo` / `azlcpo` (constant-position observer), with light time and stellar aberration (`LT+S`). The Earth parallax from the surface is ~0.26° ([reference-numbers.md](reference-numbers.md)), so a Moon-centered vector is wrong at the margins used here.
 - Local frame: up = the ellipsoid/sphere normal at the site; azimuth clockwise from local north; elevation above the local horizontal plane.
 - At the exact pole, north is undefined. Define azimuth for |lat| > 89.99° as measured from the direction of the 0° meridian, and document it.

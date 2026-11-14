@@ -11,6 +11,8 @@ Project context for teammates and agents. Each file has one job; link to it rath
 | [challenge/alignment-2026-10-29.md](challenge/alignment-2026-10-29.md) | Requirement-to-contract map: what v1 carries, what is defined but missing, what lies outside the contract | With every contract or requirement change |
 | **architecture/** | | |
 | [architecture/contracts.md](architecture/contracts.md) | What the analysis request and result contracts mean: conventions, missing state, provenance, known limits | With every schema change |
+| **data/** | | |
+| [data/sources.md](data/sources.md) | Pinned scientific inputs: sources, citations, checksums, runtime paths, label facts, and sources not yet used | When an input is added or changes |
 | **science/** | | |
 | [science/metrics.md](science/metrics.md) | Exact metric and event definitions: the source of truth for labels and contract fields | Before changing any metric |
 | [science/method.md](science/method.md) | Baseline geometry method (specification, not yet implemented): terrain horizon, ephemeris, visibility, events, precision targets, validation | When the method changes |
@@ -23,7 +25,7 @@ Root documents: [README.md](../README.md) (overview), [AGENTS.md](../AGENTS.md) 
 
 Machine-readable contracts live in [contracts/](../contracts/) and their synthetic fixtures in [examples/](../examples/).
 
-Documents for data sources, sites, the wider architecture and design decisions are added here when the component they describe exists in this repository.
+Documents for sites, the wider architecture and design decisions are added here when the component they describe exists in this repository.
 
 ## Conventions for writing docs
 

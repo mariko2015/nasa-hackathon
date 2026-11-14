@@ -11,7 +11,7 @@ Results will be reported as geometric opportunities under stated assumptions, no
 
 ## Current state
 
-This repository currently holds documentation and the proposed v1 analysis contracts: the challenge statement and its source PDF, the rules and claims policy, product intent, working conventions, and JSON Schemas for an analysis request and result with synthetic fixtures ([contracts](docs/architecture/contracts.md)). There is no application code, data pipeline, dataset or automated test yet. See [docs/STATUS.md](docs/STATUS.md) for the checked state and what comes next.
+This repository currently holds documentation and the proposed v1 analysis contracts: the challenge statement and its source PDF, the rules and claims policy, product intent, working conventions, and JSON Schemas for an analysis request and result with synthetic fixtures ([contracts](docs/architecture/contracts.md)). It also holds the pinned scientific-input manifest and its verifier, and the `ds/` analysis package setup. There is no analysis or application code, and no automated test yet. See [docs/STATUS.md](docs/STATUS.md) for the checked state and what comes next.
 
 ## Start here
 
@@ -25,7 +25,7 @@ Full documentation index: [docs/README.md](docs/README.md).
 
 ## Sources
 
-The challenge statement PDF in [docs/sources/](docs/sources/) is the official NASA Space Apps Challenge 2026 text, kept unmodified. Scientific datasets (for example LOLA terrain and NAIF SPICE kernels) are not in this repository yet; each one will be documented with its source, version and checksum when it is added.
+The challenge statement PDF in [docs/sources/](docs/sources/) is the official NASA Space Apps Challenge 2026 text, kept unmodified. Scientific inputs (NAIF SPICE kernels and NASA PGDA LOLA terrain) are not stored in Git. They are pinned by size and SHA-256 in [services/scienceAssets.manifest.json](services/scienceAssets.manifest.json), fetched by script, and verified with `python scripts/prepareScienceAssets.py`. Sources, citations and download commands are in [docs/data/sources.md](docs/data/sources.md).
 
 ## License
 

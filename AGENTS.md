@@ -33,7 +33,7 @@ The repo currently contains documentation and proposed data contracts, but no ap
 2. **Provenance on every result:** dataset filenames, kernel versions, algorithm version and the visibility rules used.
 3. **Explicit conventions.** Unless a contract in this repo says otherwise: angles in degrees, azimuth clockwise from local north, times in UTC, intervals `[start, end)`, longitude in °E within [0, 360), Moon Mean Earth/Polar Axis (ME) body-fixed frame. No atmospheric refraction on the Moon.
 4. **Claims policy:** follow [rules-and-timeline.md#claims](docs/challenge/rules-and-timeline.md#claims). Results are geometric opportunities under stated assumptions, not delivered power, a working radio link or guaranteed contact.
-5. **No large data or secrets in Git.** Terrain rasters and SPICE kernels are fetched by script and checked against pinned checksums; they stay out of the repository (see `.gitignore`). Commit only small derived files that carry provenance.
+5. **No large data or secrets in Git.** Terrain rasters and SPICE kernels are fetched by script and checked against pinned checksums; they stay out of the repository (see `.gitignore` and [docs/data/sources.md](docs/data/sources.md)). Commit only small derived files that carry provenance.
 6. **Keep credit and licenses intact.** Preserve required attribution, licenses, source dates and scientific provenance for every dataset, kernel and algorithm. Do not claim original authorship of work you did not write.
 7. **Baseline first.** Direct sunlight and Earth visibility for the curated sites must work end to end before optional extensions.
 
