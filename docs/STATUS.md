@@ -4,9 +4,11 @@ _Last updated: 2026-11-14._
 
 ## Where we are
 
-- **Repository contents:** documentation plus the proposed v1 analysis contracts. Documentation covers the ignore rules, working rules, product intent, the challenge statement with its official source PDF, and the rules, timeline and claims policy.
+- **Repository contents:** documentation plus the proposed v1 analysis contracts. Documentation covers the ignore rules, working rules, product intent, the challenge statement with its official source PDF, the rules, timeline and claims policy, the baseline science definitions, a requirement-to-contract map and an Indonesian glossary.
 - **Contracts:** proposed v1 JSON Schemas for one analysis request and its result, with one synthetic fixture each, described in [architecture/contracts.md](architecture/contracts.md). They define the site, UTC time, unit, interval, result, missing-state and provenance conventions. No code produces or consumes them yet, and nothing enforces them at runtime.
-- **Definitions:** [science/metrics.md](science/metrics.md) defines the conventions, per-instant quantities, summary metrics, events and Earth visibility rules that labels and contract fields map to. [science/reference-numbers.md](science/reference-numbers.md) lists physical sanity numbers for explainer copy and rough test bounds; they are not results. The geometry method document (terrain horizon, ephemeris, disk visibility) is not written yet, although metrics.md refers to its sections 2 and 3.
+- **Definitions:** [science/metrics.md](science/metrics.md) defines the conventions, per-instant quantities, summary metrics, events and Earth visibility rules that labels and contract fields map to. [science/reference-numbers.md](science/reference-numbers.md) lists physical sanity numbers for explainer copy and rough test bounds; they are not results. [science/method.md](science/method.md) specifies the baseline geometry: terrain horizon from LOLA, topocentric Sun and Earth directions from SPICE, disk visibility and event refinement. It is a specification only: no code implements it, and none of the terrain products or kernels it names has been acquired or checksum-verified here.
+- **Requirement map and glossary:** [challenge/alignment-2026-10-29.md](challenge/alignment-2026-10-29.md) maps each R, O and C item to the v1 contract, to definitions not yet in v1, or to work outside the contract. [glossary-id.md](glossary-id.md) explains the terms used in these documents in Indonesian.
+- **Deferred definitions:** metrics.md and method.md cover the baseline only. Definitions for packaged pipeline output fields and for optional extensions (relay, mast, rover, external research engine) will be added with those components. The validation feed schema belongs with the app's feed loader and is not part of these contracts.
 - **Not present yet:** application code, data pipeline, scientific datasets or kernels, site catalog, frontend, backend services, build tooling and automated tests. No feature of the product can be run from this repository yet.
 - **Scientific results:** none. No lunar number has been computed in this repository. The fixtures are synthetic (`data_state: "fixture"`, all metrics `null`).
 
@@ -23,7 +25,10 @@ _Last updated: 2026-11-14._
 | Known schema limits confirmed: `end_utc` before `start_utc` and `computed` results without provenance are accepted; calendar validity of times is checked only with format checking enabled | As documented in [contracts.md](architecture/contracts.md#what-the-v1-schemas-do-not-check) |
 | Derived values in [reference-numbers.md](science/reference-numbers.md) recomputed from their stated formulas (R = 1737.4 km, mean Earth–Moon distance 384,400 km) | 12 of 12 agree to the stated rounding. The 6 standard astronomical values (axis tilt, month lengths, eclipse year, libration amplitudes) are quoted, not recomputed |
 | Every result-contract field mapped to a definition in [metrics.md](science/metrics.md) | 13 of 17 have a row. `time_utc`, `sun_azimuth_deg` and `earth_azimuth_deg` are covered only by the conventions table; `relay_path_visible` has no definition. See [contracts.md](architecture/contracts.md#definitions) |
+| Internal consistency of [method.md](science/method.md) formulas and figures: disk fraction gives 0, 0.5 and 1 at clearance −r, 0 and +r; Sun radius 0.2666° and Earth radius 0.90–1.00° match the reference diameters; a 0.4 m height error gives 0.23° at 100 m and 0.02° at 1 km; a 300 m offset tilts local vertical by about 0.01°; rays from 80°S leave the 80°S mosaic within 200 km | All consistent (arithmetic checks only, no data run) |
+| Every v1 field named in [alignment-2026-10-29.md](challenge/alignment-2026-10-29.md) exists in the schemas, and every "not in v1" item is absent from them | Pass |
 | Relative Markdown links in all repository documents | All targets exist |
+| External links in [method.md](science/method.md) (PGDA products 69 and 90, NAIF kernels, JPL Horizons, the product 90 DOI, NTRS) | All 6 return HTTP 200; page contents were not re-read |
 | Build and automated tests | Not applicable: no code exists yet |
 
 ## Open items
@@ -35,21 +40,21 @@ _Last updated: 2026-11-14._
 | Check the Resources tab of the official challenge page (not included in the PDF) | Before choosing datasets | [statement.md](challenge/statement.md) |
 | Choose a license for the repository | Before publishing the code | [README.md](../README.md#license) |
 | Agree the v1 contracts across science and app work, and decide which open gaps go into a later version | Before code depends on them | [contracts.md](architecture/contracts.md#open-gaps-in-v1-proposed-not-decided) |
-| Write the geometry method definitions (terrain horizon, ephemeris, disk visibility) that metrics.md refers to | Before the first computation | Not written yet |
+| Re-check the provider facts quoted in method.md (frame, reference radius, product 69 definitions) against each file's label when the data is acquired | When the scientific inputs are added | [method.md](science/method.md) |
+| Confirm which Moon body-fixed frame JPL Horizons uses for `coord@301` before the ephemeris cross-check | Before the ephemeris check | [method.md](science/method.md#2-ephemeris-spice) |
 | Define `relay_path_visible`, or drop it from a later contract version | Before any relay result | [contracts.md](architecture/contracts.md#definitions) |
 
 ## Next steps (plan, nothing below exists yet)
 
 Planned order of capabilities. Each is added, checked and recorded here before the next one starts.
 
-1. Remaining shared conventions: geometry method definitions and the team glossary.
-2. Scientific inputs: dataset and kernel manifest with sources and checksums, fetched outside Git.
-3. Site catalog and observer geometry.
-4. Sun and Earth directions from ephemeris.
-5. Terrain horizon from LOLA topography.
-6. Sun and Earth visibility against the terrain horizon.
-7. Visibility intervals, events, durations and longest gaps.
-8. Packaged results with provenance.
-9. Application shell, then single-site views, site comparison and date planning.
+1. Scientific inputs: dataset and kernel manifest with sources and checksums, fetched outside Git.
+2. Site catalog and observer geometry.
+3. Sun and Earth directions from ephemeris.
+4. Terrain horizon from LOLA topography.
+5. Sun and Earth visibility against the terrain horizon.
+6. Visibility intervals, events, durations and longest gaps.
+7. Packaged results with provenance.
+8. Application shell, then single-site views, site comparison and date planning.
 
 Optional extensions come only after the baseline (direct sunlight and Earth visibility for the curated sites) works end to end.

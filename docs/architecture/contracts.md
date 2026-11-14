@@ -57,7 +57,7 @@ All fields below are required. Unknown properties are rejected everywhere except
 
 ## Definitions
 
-Sample, summary and event fields take their meaning from [science/metrics.md](../science/metrics.md). That file is the source of truth for labels; change a definition there before changing a schema. Exceptions and differences in the current result fields:
+Sample, summary and event fields take their meaning from [science/metrics.md](../science/metrics.md). That file is the source of truth for labels; change a definition there before changing a schema. How the values are to be computed is specified in [science/method.md](../science/method.md). Exceptions and differences in the current result fields:
 
 - `time_utc`, `sun_azimuth_deg` and `earth_azimuth_deg` follow the time and azimuth rows of its conventions table and have no row of their own.
 - `relay_path_visible` (per sample) has no definition yet. It must stay `null` until one is written.
